@@ -58,24 +58,24 @@ def randomRestartHillClimbing(n):
     """
     "*** YOUR CODE HERE ***"
     #starting with a random board
-    
-    current_board = random_board(n)
+    while True: 
+        current_board = random_board(n)
 
-    #checking neighbours and moving to the one with lowest conflicts
-    while True:
-        current_conflicts = count_conflicts(current_board)
-        if current_conflicts == 0:
-            return current_board  # Solution found
-        
-        neighbors = get_all_neighbors(current_board)
-        best_neighbor, best_conflicts = min(neighbors, key=lambda x: x[1])
-        
-        if best_conflicts < current_conflicts:
-            current_board = best_neighbor  # Move to better neighbor
-        else:
-            current_board = random_board(n)  # Restart with a new random board
-   
-        return []
+        #checking neighbours and moving to the one with lowest conflicts
+        while True:
+            current_conflicts = count_conflicts(current_board)
+            if current_conflicts == 0:
+                return current_board  # solution found
+            
+            neighbors = get_all_neighbors(current_board)
+            best_neighbor, best_conflicts = min(neighbors, key=lambda x: x[1])
+            
+            if best_conflicts < current_conflicts:
+                current_board = best_neighbor  # moving to better neighbor
+            else:
+                current_board = random_board(n)  # restarting with a new random board
+    
+                break
    
 
 if __name__ == '__main__':
